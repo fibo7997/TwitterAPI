@@ -20,11 +20,15 @@ class PlaywrightTwitterMonitor:
         usernames: List[str],
         polling_interval: int = 60,
         db_path: str = 'tweets.db',
-        profile_path: str = '/home/raffi-tele/.twitter_monitor/browser_profile'
+        profile_path: str = None
     ):
         self.usernames = [u.lower().strip() for u in usernames]
         self.polling_interval = polling_interval
         self.db = TwitterDatabase(db_path)
+        # Usar home del usuario actual en lugar de hardcoded
+        if profile_path is None:
+            from pathlib import Path
+            profile_path = str(Path.home() / '.twitter_monitor' / 'browser_profile')
         self.profile_path = profile_path
         self.browser = None
         self.context = None
