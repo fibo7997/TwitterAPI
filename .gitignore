@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+.claude/
+
+# Databases
+*.db
+*.db-journal
+
+# Logs
+*.log
+
+# Cookies and sessions
+twitter_cookies.json
+accounts.db
+
+# Environment
+.env
+
+# Browser profile
+.twitter_monitor/
